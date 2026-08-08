@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Exoplanet Explorer | Search for Humanity's Next Home</title>
+  <meta name="description" content="Immersive educational simulator and quiz tool. Explore real exoplanets discovered by astronomers and test your knowledge.">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Canvas for interactive stars and nebulae background -->
+  <canvas id="space-canvas"></canvas>
+  <div class="dashboard-grid-overlay"></div>
+  <div class="scanline-overlay"></div>
+
+  <div id="app-container">
+
+    <!-- 1. HOME / LANDING SCREEN -->
+    <section id="landing-screen" class="screen active">
+      <div class="landing-content">
+        <div class="landing-left">
+          <div class="presentation-header">
+            <span class="blinking-dot"></span> Presented for YASSC 2026
+          </div>
+          <h1 class="landing-title">EXOPLANET<br>EXPLORER</h1>
+          <p class="landing-subtitle">Search for Humanity's Next Home</p>
+          
+          <div class="mission-brief-card">
+            <h3 class="brief-title">MISSION STATEMENT</h3>
+            <p class="brief-text">
+              Explore real exoplanets discovered by astronomers. 
+              Read about their characteristics, compare their environments and test your understanding through an interactive quiz.
+            </p>
+          </div>
+
+          <div class="cta-container">
+            <button id="begin-exploration-btn" class="btn-primary">
+              BEGIN EXPLORATION
+            </button>
+          </div>
+        </div>
+
+        <div class="landing-right">
+          <div class="hero-spacecraft-wrapper">
+            <div class="hero-orbit-ring-1">
+              <div class="satellite"></div>
+            </div>
+            <div class="hero-orbit-ring-2"></div>
+            <div class="spacecraft"></div>
+            <img class="hero-planet-img" id="hero-planet" src="assets/hero_exoplanet.png" alt="Glowing exoplanet in deep space">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer at the bottom of the Landing Page -->
+      <footer class="system-footer">
+        <div class="footer-grid">
+          <div class="footer-sec">
+            <h4>About Project</h4>
+            <p>An interactive space science project visualizing exoplanetary data to educate students on habitable zones, orbits, and planetary classifications.</p>
+          </div>
+          <div class="footer-sec">
+            <h4>Scientific References</h4>
+            <ul>
+              <li><a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive</a></li>
+              <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanet Exploration</a></li>
+              <li><a href="https://astrobiology.nasa.gov/" target="_blank" rel="noopener">NASA Astrobiology</a></li>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener">European Space Agency</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener">James Webb Space Telescope</a></li>
+            </ul>
+          </div>
+          <div class="footer-sec copyright-sec">
+            <p>Developed by VJ. Shaaswati</p>
+            <p>&copy; 2026 Exoplanet Explorer. Educational Simulation.</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 2. LEARNING CATALOGUE SCREEN (Displays exactly 7 exoplanets together) -->
+    <section id="learning-screen" class="screen">
+      <div class="learning-header-container">
+        <button id="learning-back-btn" class="btn-back" aria-label="Go back to landing screen">
+          <span>←</span> HOME MODULE
+        </button>
+        <div class="learning-instructions-note">
+          <span>📚</span> EXOPLANET LOG: STUDY THE CHARACTERISTICS OF THE SEVEN PLANETS BELOW
+        </div>
+      </div>
+
+      <div class="catalog-container">
+        <!-- 7 cards grid -->
+        <div id="exoplanets-grid" class="exoplanets-grid">
+          <!-- Populated dynamically with JavaScript -->
+        </div>
+
+        <!-- Highlighted Educational Note Box -->
+        <div id="quiz-note-container" class="quiz-note-container">
+          <h4 class="note-title">📘 NOTE</h4>
+          <p class="note-text">
+            Read all the descriptions carefully before starting the quiz. 
+            The quiz questions are based entirely on the information provided above.
+          </p>
+        </div>
+
+        <!-- Large Premium Start Quiz Button -->
+        <div class="start-quiz-container">
+          <button id="launch-quiz-btn" class="btn-primary pulse-btn">
+            🚀 START QUIZ
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer at the bottom of the Learning Catalog Page -->
+      <footer class="system-footer">
+        <div class="footer-grid">
+          <div class="footer-sec">
+            <h4>About Project</h4>
+            <p>An interactive space science project visualizing exoplanetary data to educate students on habitable zones, orbits, and planetary classifications.</p>
+          </div>
+          <div class="footer-sec">
+            <h4>Scientific References</h4>
+            <ul>
+              <li><a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive</a></li>
+              <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanet Exploration</a></li>
+              <li><a href="https://astrobiology.nasa.gov/" target="_blank" rel="noopener">NASA Astrobiology</a></li>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener">European Space Agency</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener">James Webb Space Telescope</a></li>
+            </ul>
+          </div>
+          <div class="footer-sec copyright-sec">
+            <p>Developed by VJ. Shaaswati</p>
+            <p>&copy; 2026 Exoplanet Explorer. Educational Simulation.</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 3. KNOWLEDGE ASSESSMENT QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-dashboard">
+        
+        <header class="quiz-hud">
+          <div class="hud-item">
+            <span class="hud-label">Question Node</span>
+            <span class="hud-value" id="quiz-node-num">Q. 01 / 10</span>
+          </div>
+
+          <div class="progress-container">
+            <span class="hud-label">Assessment Completion</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="hud-item hud-exit-col">
+            <button id="quiz-exit-btn" class="btn-exit-quiz">❌ Exit Quiz</button>
+          </div>
+        </header>
+
+        <!-- Quiz QA Card -->
+        <div class="quiz-qa-card" id="quiz-qa-card">
+          <main class="question-panel">
+            <h2 class="question-text" id="quiz-question-text">
+              Exoplanet question loading...
+            </h2>
+          </main>
+
+          <div class="options-grid" id="quiz-options-container">
+            <!-- Dynamically populated options -->
+          </div>
+
+          <footer class="quiz-navigation">
+            <button id="quiz-prev-btn" class="btn-primary btn-secondary-glow">
+              Previous
+            </button>
+            <button id="quiz-next-btn" class="btn-primary">
+              Next
+            </button>
+          </footer>
+        </div>
+      </div>
+      
+      <!-- Footer at the bottom of the Quiz Page -->
+      <footer class="system-footer">
+        <div class="footer-grid">
+          <div class="footer-sec">
+            <h4>About Project</h4>
+            <p>An interactive space science project visualizing exoplanetary data to educate students on habitable zones, orbits, and planetary classifications.</p>
+          </div>
+          <div class="footer-sec">
+            <h4>Scientific References</h4>
+            <ul>
+              <li><a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive</a></li>
+              <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanet Exploration</a></li>
+              <li><a href="https://astrobiology.nasa.gov/" target="_blank" rel="noopener">NASA Astrobiology</a></li>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener">European Space Agency</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener">James Webb Space Telescope</a></li>
+            </ul>
+          </div>
+          <div class="footer-sec copyright-sec">
+            <p>Developed by VJ. Shaaswati</p>
+            <p>&copy; 2026 Exoplanet Explorer. Educational Simulation.</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 4. QUIZ RESULT SCREEN -->
+    <section id="results-screen" class="screen">
+      <div class="learning-header-container" style="margin-bottom: 25px;">
+        <button id="results-back-btn" class="btn-back" aria-label="Go back to landing screen">
+          <span>←</span> HOME MODULE
+        </button>
+        <div class="learning-instructions-note">
+          <span>🏆</span> MISSION ACCOMPLISHED: EVALUATION REPORT GENERATED
+        </div>
+      </div>
+
+      <div class="results-card">
+        <h1 class="results-header-glow">Mission Complete</h1>
+        
+        <div class="results-metrics-grid">
+          <div class="result-metric-box">
+            <span class="hud-label">Total Questions</span>
+            <span class="score-num" id="res-answered">10</span>
+          </div>
+          
+          <div class="result-metric-box">
+            <span class="hud-label">Correct Answers</span>
+            <span class="score-num" id="res-correct" style="color: var(--color-success);">8</span>
+          </div>
+
+          <div class="result-metric-box">
+            <span class="hud-label">Wrong Answers</span>
+            <span class="score-num" id="res-wrong" style="color: var(--color-error);">2</span>
+          </div>
+
+          <div class="result-metric-box">
+            <span class="hud-label">Percentage</span>
+            <span class="score-num" id="res-accuracy" style="color: var(--color-accent-purple);">80%</span>
+          </div>
+        </div>
+
+        <div class="badge-unlock-container">
+          <h3 class="hud-label">SCIENTIST RANK</h3>
+          <h2 class="badge-title" id="results-scientist-rank">Planet Hunter</h2>
+          <p class="performance-message" id="results-perf-msg">Great job! You have demonstrated good knowledge of nearby exoplanets.</p>
+        </div>
+
+        <!-- Dynamic Questions Review List -->
+        <div class="quiz-review-section-wrapper">
+          <button id="results-review-btn" class="btn-primary btn-secondary-glow" style="width: 100%; margin-bottom: 20px;">
+            Review Answers 📚
+          </button>
+          
+          <div id="quiz-review-list" class="quiz-review-list" style="display: none;">
+            <!-- Dynamically populated in main.js -->
+          </div>
+        </div>
+
+        <div class="cta-container results-btn-group">
+          <button id="results-retake-btn" class="btn-primary">
+            Retake Quiz 🔄
+          </button>
+          <button id="results-explore-other-btn" class="btn-primary btn-secondary-glow">
+            Explore Another Set of Exoplanets 🌍
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer at the bottom of the Results Page -->
+      <footer class="system-footer">
+        <div class="footer-grid">
+          <div class="footer-sec">
+            <h4>About Project</h4>
+            <p>An interactive space science project visualizing exoplanetary data to educate students on habitable zones, orbits, and planetary classifications.</p>
+          </div>
+          <div class="footer-sec">
+            <h4>Scientific References</h4>
+            <ul>
+              <li><a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive</a></li>
+              <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanet Exploration</a></li>
+              <li><a href="https://astrobiology.nasa.gov/" target="_blank" rel="noopener">NASA Astrobiology</a></li>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener">European Space Agency</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener">James Webb Space Telescope</a></li>
+            </ul>
+          </div>
+          <div class="footer-sec copyright-sec">
+            <p>Developed by VJ. Shaaswati</p>
+            <p>&copy; 2026 Exoplanet Explorer. Educational Simulation.</p>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- EXIT QUIZ CONFIRMATION MODAL -->
+  <div id="exit-modal" class="scanning-overlay" style="z-index: 10000;">
+    <div class="scanner-meter-panel exit-modal-card">
+      <h2 class="brief-title" style="color: var(--color-error); font-size: 1.5rem; font-family: var(--font-header);">Exit Quiz?</h2>
+      <p class="brief-text" style="font-size: 1rem; margin-bottom: 20px;">Your progress will be lost.</p>
+      
+      <div class="exit-modal-btn-row">
+        <button id="exit-modal-continue-btn" class="btn-primary" style="font-size: 0.9rem; padding: 12px 20px;">
+          Continue Quiz
+        </button>
+        <button id="exit-modal-exit-btn" class="btn-reset" style="font-size: 0.9rem; padding: 12px 20px;">
+          Exit Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HABITABILITY ANALYZER MODAL (Opened from individual cards) -->
+  <div id="habitability-modal" class="scanning-overlay">
+    <div class="modal-card">
+      <!-- Close Button -->
+      <button id="close-analyzer-btn" class="close-modal-btn" aria-label="Close Habitability Analyzer">&times;</button>
+      
+      <!-- Holographic Scanning Header -->
+      <div id="analyzer-scanning-hud" class="analyzer-scanning-hud">
+        <div class="radar-circle"></div>
+        <div class="laser-beam"></div>
+        <h2 class="scanning-title">INITIATING ATMOSPHERIC & HZ ANALYSIS...</h2>
+        <div class="scanning-console" id="scanning-console-log">
+          <p>&gt; Establishing secure satellite downlink...</p>
+        </div>
+      </div>
+
+      <!-- Analyzer Results Content (shown after scan finishes) -->
+      <div id="analyzer-results-hud" class="analyzer-results-hud" style="display: none;">
+        <h2 class="analyzer-modal-title" id="analyzer-planet-name">Kepler-452b</h2>
+        <p class="analyzer-modal-tagline">HABITABILITY ASSESSMENT TELEMETRY</p>
+        
+        <!-- Habitability Meter -->
+        <div class="habitability-meter-wrapper">
+          <div class="meter-labels">
+            <span>LOW</span>
+            <span>MODERATE</span>
+            <span>HIGH</span>
+          </div>
+          <div class="meter-bar-container">
+            <div id="analyzer-meter-fill" class="meter-bar-fill"></div>
+          </div>
+          <div class="esi-readout">
+            Earth Similarity Index: <span id="analyzer-esi-val">0.00</span>
+          </div>
+        </div>
+
+        <!-- Planet Classification -->
+        <div class="classification-box">
+          <span class="classification-label">PLANET CLASSIFICATION</span>
+          <h3 id="analyzer-classification-text" class="classification-value">Candidate World</h3>
+        </div>
+
+        <!-- Scientific Explanation -->
+        <div class="scientific-explanation-box">
+          <h4>Scientific Explanation</h4>
+          <p id="analyzer-explanation-text">Calculating planetary variables...</p>
+        </div>
+
+        <!-- Educational Disclaimer -->
+        <div class="educational-disclaimer">
+          <strong>📘 Educational Disclaimer:</strong> 
+          <p>This Habitability Assessment is an educational model based on known astronomers' readings. While it evaluates thermal and atmospheric boundaries, it does not confirm the presence of liquid surface water or extraterrestrial life.</p>
+        </div>
+
+        <button id="analyzer-close-bottom-btn" class="btn-primary" style="width: 100%; margin-top: 15px; font-size: 1rem; padding: 12px 20px;">
+          Close Assessment 🔬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="planets.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
