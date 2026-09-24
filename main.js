@@ -3,7 +3,7 @@
 let gameState = {
   selectedPlanets: [], // Set of 7 unique exoplanets currently displayed
   scannedPlanets: new Set(), // Set of planet IDs that have been scanned
-  
+
   // Quiz states
   quizQuestions: [], // Compiled list of 10 questions for the current set
   currentQuestionIndex: 0,
@@ -17,7 +17,7 @@ function sfx(type) {
     if (!snd) snd = new (window.AudioContext || window.webkitAudioContext)();
     if (snd.state === "suspended") snd.resume();
     const now = snd.currentTime;
-    
+
     if (type === "tick") {
       const osc = snd.createOscillator();
       const gain = snd.createGain();
@@ -30,7 +30,7 @@ function sfx(type) {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
       osc.start(now);
       osc.stop(now + 0.05);
-    } 
+    }
     else if (type === "success") {
       const osc = snd.createOscillator();
       const gain = snd.createGain();
@@ -44,7 +44,7 @@ function sfx(type) {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
       osc.start(now);
       osc.stop(now + 0.45);
-    } 
+    }
     else if (type === "fail") {
       const osc = snd.createOscillator();
       const gain = snd.createGain();
@@ -58,7 +58,7 @@ function sfx(type) {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       osc.start(now);
       osc.stop(now + 0.35);
-    } 
+    }
     else if (type === "win") {
       const notes = [261.63, 329.63, 392.00, 523.25];
       notes.forEach((freq, idx) => {
@@ -103,7 +103,7 @@ function switchScreen(screenId) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
-  
+
   // Show target screen
   const targetScreen = document.getElementById(screenId);
   if (targetScreen) {
@@ -140,11 +140,11 @@ function renderExoplanetGrid() {
   gameState.selectedPlanets.forEach((planet) => {
     const card = document.createElement("div");
     card.className = "exoplanet-card";
-    
+
     // Check if planet lies inside HZ
     const hzClass = planet.habitableZone.toLowerCase() === "yes" ? "yes" :
-                    (planet.habitableZone.toLowerCase() === "no" ? "no" : "borderline");
-    
+      (planet.habitableZone.toLowerCase() === "no" ? "no" : "borderline");
+
     card.innerHTML = `
       <div class="card-header">
         <div class="planet-sphere-3d ${planet.visualType}-texture"></div>
@@ -224,14 +224,14 @@ function openHabitabilityAnalyzer(planetId) {
   const scanningHud = document.getElementById("analyzer-scanning-hud");
   const resultsHud = document.getElementById("analyzer-results-hud");
   const logNode = document.getElementById("scanning-console-log");
-  
+
   if (!modal || !scanningHud || !resultsHud || !logNode) return;
 
   // Show modal and start scanning HUD
   modal.classList.add("active");
   scanningHud.style.display = "flex";
   resultsHud.style.display = "none";
-  
+
   logNode.innerHTML = "<p>&gt; Establishing telemetry downlink...</p>";
 
   // Sequence scanning telemetry log lines
@@ -291,7 +291,7 @@ function openHabitabilityAnalyzer(planetId) {
     // Map ESI to classifications and colors
     let classification = "Low Habitability Potential";
     let classificationColor = "var(--color-error)"; // Red
-    
+
     if (esi >= 0.85) {
       classification = "Potentially Habitable";
       classificationColor = "var(--color-success)"; // Green
@@ -308,7 +308,7 @@ function openHabitabilityAnalyzer(planetId) {
     meterBar.style.width = "0%";
     meterBar.style.backgroundColor = classificationColor;
     meterBar.style.color = classificationColor; // for box-shadow currentColor fallback
-    
+
     // Trigger progress fill animation
     setTimeout(() => {
       meterBar.style.width = `${Math.round(esi * 100)}%`;
@@ -348,7 +348,7 @@ function closeHabitabilityAnalyzer() {
 function compileQuizQuestions() {
   const activePlanets = gameState.selectedPlanets;
   const questions = [];
-  
+
   // Helper to shuffle array in place
   function shuffleArray(arr) {
     return arr.sort(() => 0.5 - Math.random());
@@ -358,7 +358,7 @@ function compileQuizQuestions() {
   let targetPlanets = shuffleArray([...activePlanets]);
 
   // Template 1: Orbital Period - Longest
-  const planetLongestPeriod = [...activePlanets].reduce((prev, current) => 
+  const planetLongestPeriod = [...activePlanets].reduce((prev, current) =>
     (prev.orbitalPeriodDays > current.orbitalPeriodDays) ? prev : current
   );
   const longestOptions = shuffleArray([
@@ -373,7 +373,7 @@ function compileQuizQuestions() {
   });
 
   // Template 2: Orbital Period - Shortest
-  const planetShortestPeriod = [...activePlanets].reduce((prev, current) => 
+  const planetShortestPeriod = [...activePlanets].reduce((prev, current) =>
     (prev.orbitalPeriodDays < current.orbitalPeriodDays) ? prev : current
   );
   const shortestOptions = shuffleArray([
@@ -388,7 +388,7 @@ function compileQuizQuestions() {
   });
 
   // Template 3: Temperature - Highest
-  const planetHotest = [...activePlanets].reduce((prev, current) => 
+  const planetHotest = [...activePlanets].reduce((prev, current) =>
     (prev.surfaceTempKelvin > current.surfaceTempKelvin) ? prev : current
   );
   const hotestOptions = shuffleArray([
@@ -403,7 +403,7 @@ function compileQuizQuestions() {
   });
 
   // Template 4: Temperature - Lowest
-  const planetColdest = [...activePlanets].reduce((prev, current) => 
+  const planetColdest = [...activePlanets].reduce((prev, current) =>
     (prev.surfaceTempKelvin < current.surfaceTempKelvin) ? prev : current
   );
   const coldestOptions = shuffleArray([
@@ -524,13 +524,13 @@ function compileQuizQuestions() {
   while (questions.length < 10) {
     const candidate = activePlanets[fallbackIndex % activePlanets.length];
     fallbackIndex++;
-    
+
     // Create simple radius/mass questions
     const options = shuffleArray([
       candidate.name,
       ...shuffleArray(activePlanets.filter(p => p.id !== candidate.id).map(p => p.name)).slice(0, 3)
     ]);
-    
+
     const duplicateCheck = questions.some(q => q.question.includes(`has a radius of ${candidate.radius}`));
     if (!duplicateCheck) {
       questions.push({
@@ -576,11 +576,11 @@ function renderQuizQuestion() {
   question.options.forEach((opt, oIdx) => {
     const btn = document.createElement("button");
     btn.className = "option-btn";
-    
+
     // Convert index to letter
     const letter = String.fromCharCode(65 + oIdx); // A, B, C, D
     btn.innerHTML = `<span class="option-letter">${letter}</span> <span class="option-text-span">${opt}</span>`;
-    
+
     // If this question has already been answered, style the options immediately
     if (answeredIdx !== null) {
       btn.classList.add("disabled");
@@ -598,16 +598,16 @@ function renderQuizQuestion() {
     btn.addEventListener("click", () => {
       // Prevent double clicking/changing answer
       if (gameState.userAnswers[idx] !== null) return;
-      
+
       gameState.userAnswers[idx] = oIdx;
-      
+
       // Disable all options immediately to prevent double submissions
       container.querySelectorAll(".option-btn").forEach(b => {
         b.classList.add("disabled");
       });
-      
+
       const isCorrect = oIdx === question.answer;
-      
+
       if (isCorrect) {
         btn.classList.remove("disabled");
         btn.classList.add("correct");
@@ -616,7 +616,7 @@ function renderQuizQuestion() {
         btn.classList.remove("disabled");
         btn.classList.add("wrong");
         sfx("fail");
-        
+
         // Highlight the correct answer in green
         const correctBtn = container.children[question.answer];
         if (correctBtn) {
@@ -624,10 +624,10 @@ function renderQuizQuestion() {
           correctBtn.classList.add("correct");
         }
       }
-      
+
       // Enable the Next button now that the question has been answered
       nextBtn.disabled = false;
-      
+
       // Auto-advance to the next question after 1.8 seconds (giving the user time to see the correction)
       setTimeout(() => {
         handleQuizNext();
@@ -639,7 +639,7 @@ function renderQuizQuestion() {
 
   // Disable Prev on first question
   document.getElementById("quiz-prev-btn").disabled = (idx === 0);
-  
+
   // Set Next/Finish button state and label
   nextBtn.disabled = (answeredIdx === null);
   if (idx === 9) {
@@ -712,7 +712,7 @@ function renderQuizResults() {
   // Map rank and message
   let rank = "Astronomy Student";
   let message = "Keep studying! The mysteries of space require careful research.";
-  
+
   if (accuracy === 100) {
     rank = "Planetary Scientist";
     message = "Exceptional! You achieved a perfect score and demonstrated mastery of exoplanetary science.";
@@ -742,17 +742,17 @@ function renderQuizResults() {
     gameState.quizQuestions.forEach((q, idx) => {
       const uChoiceIdx = gameState.userAnswers[idx];
       const isCorrect = uChoiceIdx === q.answer;
-      
+
       const reviewItem = document.createElement("div");
       reviewItem.className = "details-section";
-      
+
       // Border color overrides based on correctness
       reviewItem.style.borderColor = isCorrect ? "rgba(0, 255, 102, 0.25)" : "rgba(255, 0, 85, 0.25)";
       reviewItem.style.background = isCorrect ? "rgba(0, 255, 102, 0.02)" : "rgba(255, 0, 85, 0.02)";
       reviewItem.style.marginBottom = "15px";
-      
-      const statusText = isCorrect ? 
-        `<span style="color: var(--color-success); font-weight: bold; font-family: var(--font-header);">✔ CORRECT</span>` : 
+
+      const statusText = isCorrect ?
+        `<span style="color: var(--color-success); font-weight: bold; font-family: var(--font-header);">✔ CORRECT</span>` :
         `<span style="color: var(--color-error); font-weight: bold; font-family: var(--font-header);">❌ INCORRECT</span>`;
 
       const userChoiceText = uChoiceIdx !== null ? q.options[uChoiceIdx] : "None Selected";
@@ -772,7 +772,7 @@ function renderQuizResults() {
           </div>
         </div>
       `;
-      
+
       reviewContainer.appendChild(reviewItem);
     });
   }
